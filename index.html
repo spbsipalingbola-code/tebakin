@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tebak Pemenang Man United vs Arsenal!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Gaya dasar untuk halaman dan elemen */
+        :root {
+            --primary-color: #004b93; /* Biru PSG */
+            --secondary-color: #001f3f; /* Biru tua */
+            --accent-color: #fff; /* Putih */
+            --background-gradient: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+            --form-bg-color: rgba(255, 255, 255, 0.95);
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--background-gradient);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        .container {
+            background-color: var(--form-bg-color);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            margin: 20px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .main-image {
+            width: 100%;
+            max-width: 450px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: var(--primary-color);
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+
+        .match-info {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 30px 0;
+            gap: 20px;
+        }
+
+        .match-info .team-logo {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .match-info .team-logo:hover {
+            transform: scale(1.1);
+        }
+
+        .match-info span {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        .match-info p {
+            font-size: 1.1em;
+            margin-top: 10px;
+            font-style: italic;
+            color: #666;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-group input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input[type="text"]:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 8px rgba(0, 75, 147, 0.2);
+        }
+        
+        .form-group-radio {
+            text-align: left;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group-radio label {
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .radio-options {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .radio-options label {
+            display: flex;
+            align-items: center;
+            font-weight: normal;
+        }
+        
+        .radio-options input[type="radio"] {
+            margin-right: 8px;
+        }
+
+        .winner-choice {
+            display: flex;
+            justify-content: space-around;
+            gap: 10px;
+        }
+
+        .winner-choice label {
+            background-color: #f0f0f0;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+            font-weight: bold;
+            flex-grow: 1;
+        }
+
+        .winner-choice input[type="radio"] {
+            display: none;
+        }
+
+        .winner-choice input[type="radio"]:checked + label {
+            background-color: var(--primary-color);
+            color: var(--accent-color);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: var(--accent-color);
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn-submit:hover {
+            background-color: #003a7a;
+            transform: translateY(-2px);
+        }
+        
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .message {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        
+        .message.success {
+            color: green;
+        }
+
+        .message.error {
+            color: red;
+        }
+
+        /* Responsif untuk layar kecil */
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+            .header h1 {
+                font-size: 1.8em;
+            }
+            .match-info .team-logo {
+                width: 70px;
+                height: 70px;
+            }
+            .match-info span {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- GAMBAR UTAMA: MENGGUNAKAN GAMBAR YANG ANDA BERIKAN -->
+        <img src="https://imgur.com/fOxEoZa.jpeg" alt="Tebak Pemenang Man United vs Arsenal" class="main-image">
+
+        <div class="header">
+            <h1>Man United vs Arsenal</h1>
+            <p>Pastikan Anda telah memenuhi perseyaratan</p>
+        </div>
+        
+        <form id="scoreForm">
+            <div class="form-group">
+                <label for="username">Username W88:</label>
+                <input type="text" id="username" name="username" placeholder="Masukkan username Anda" required>
+            </div>
+
+            <div class="form-group">
+                <label>Pilih Pemenang:</label>
+                <div class="winner-choice">
+                    <input type="radio" id="winner_man_united" name="winner" value="Man United" required>
+                    <label for="winner_man_united">Man United</label>
+                    <input type="radio" id="winner_arsenal" name="winner" value="Arsenal" required>
+                    <label for="winner_arsenal">Arsenal</label>
+                </div>
+            </div>
+            
+            <div class="form-group-radio">
+                <label>Sudah Melakukan Deposit Min. Rp 50.000 Di W88?</label>
+                <div class="radio-options">
+                    <input type="radio" id="deposit_yes" name="deposit" value="Ya" required>
+                    <label for="deposit_yes">Ya</label>
+                    <input type="radio" id="deposit_no" name="deposit" value="Belum" required>
+                    <label for="deposit_no">Belum</label>
+                </div>
+            </div>
+            
+            <div class="form-group-radio">
+                <label>Sudah Melakukan Bet Min. Rp 20.000 di W88?</label>
+                <div class="radio-options">
+                    <input type="radio" id="bet_yes" name="bet" value="Ya" required>
+                    <label for="bet_yes">Ya</label>
+                    <input type="radio" id="bet_no" name="bet" value="Belum" required>
+                    <label for="bet_no">Belum</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="whatsapp">No. Whatsapp (Opsional):</label>
+                <input type="text" id="whatsapp" name="whatsapp" placeholder="Cth: 081234567890">
+            </div>
+
+            <button type="submit" class="btn-submit">Kirim Tebakan</button>
+            <p id="form-message" class="message"></p>
+        </form>
+    </div>
+
+    <script>
+        // GANTI URL INI DENGAN URL GOOGLE APPS SCRIPT ANDA
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzH_T3LkDf8IgYPHa6Ni7F7_snUZH53kAM2aG65WLiWGgmXBgKQ6SCSmFFY86WQB8x18A/exec';
+        
+        // GANTI URL INI DENGAN LINK YANG ANDA INGINKAN
+        const REDIRECT_URL = 'https://www.instagram.com/w88.resmi/';
+
+        const form = document.getElementById('scoreForm');
+        const formMessage = document.getElementById('form-message');
+        const submitButton = document.querySelector('.btn-submit');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Cek apakah kolom yang wajib diisi sudah terisi
+            const username = document.getElementById('username').value.trim();
+            const winner = document.querySelector('input[name="winner"]:checked');
+            const deposit = document.querySelector('input[name="deposit"]:checked');
+            const bet = document.querySelector('input[name="bet"]:checked');
+            const depositStatus = deposit ? deposit.value : null;
+            const betStatus = bet ? bet.value : null;
+
+            // Logika validasi baru
+            if (depositStatus === 'Belum' || betStatus === 'Belum') {
+                formMessage.textContent = 'Deposit dan Bet Dulu Bos baru ikutan, hehe!';
+                formMessage.classList.add('error');
+                formMessage.classList.remove('success');
+                return; // Hentikan pengiriman jika syarat tidak terpenuhi
+            }
+
+            // Validasi kolom wajib lainnya
+            if (!username || !winner) {
+                formMessage.textContent = 'Silakan isi semua kolom yang wajib diisi sebelum mengirim Tebakan!';
+                formMessage.classList.add('error');
+                formMessage.classList.remove('success');
+                return; // Hentikan pengiriman jika ada yang kosong
+            }
+
+            formMessage.textContent = 'Mengirim tebakan...';
+            formMessage.classList.remove('success', 'error');
+            submitButton.disabled = true;
+
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    body: formData,
+                });
+
+                if (response.ok) {
+                    formMessage.textContent = 'Tebakan Kamu Sudah Dikirim, Semoga Jagoan Kamu Menang ya!';
+                    formMessage.classList.add('success');
+                    form.reset();
+
+                    // Redirect setelah 3 detik
+                    setTimeout(() => {
+                        window.location.href = REDIRECT_URL;
+                    }, 3000); // 3000ms = 3 detik
+
+                } else {
+                    // Jika fetch berhasil tapi status respons bukan 200 OK
+                    throw new Error('Gagal mengirim data. Kode status: ' + response.status);
+                }
+            } catch (error) {
+                // Jika fetch gagal (misalnya, URL salah atau masalah jaringan)
+                console.error('Error!', error.message);
+                formMessage.textContent = 'Terjadi kesalahan. Pastikan URL Google Apps Script sudah benar dan di-deploy dengan izin "Anyone".';
+                formMessage.classList.add('error');
+            } finally {
+                submitButton.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
